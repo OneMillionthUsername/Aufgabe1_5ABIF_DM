@@ -4,6 +4,8 @@ public class Hundeschule {
 	private String name;
 	private ArrayList<HundeTraining> trainings;
 	
+	// Vier Klassen erstellen für die jeweilige Collection! zB HundeschuleTreeMap
+	
 	public Hundeschule(String name) throws HundeTrainingException {
 		setName(name);
 		trainings = new ArrayList<>();
@@ -94,6 +96,31 @@ public class Hundeschule {
 //			}
 //		}
 //		return i;
+	}
+	
+	public int testdaten() throws HundeTrainingException {
+		int vorher = trainings.size();
+		trainings.add(new EinzelTraining(5, "Bello", "Huber", 35.0f));
+		trainings.add(new GruppenTraining(8, "Rex", "Maier", 120.0f));
+		trainings.add(new EinzelTraining(3, "Luna", "Gruber", 40.0f));
+		trainings.add(new GruppenTraining(10, "Max", "Huber", 150.0f));
+		trainings.add(new EinzelTraining(6, "Bella", "Wagner", 32.5f));
+		trainings.add(new GruppenTraining(6, "Charlie", "Maier", 90.0f));
+		trainings.add(new EinzelTraining(4, "Rocky", "Pichler", 45.0f));
+		trainings.add(new GruppenTraining(12, "Lucy", "Gruber", 180.0f));
+		trainings.add(new EinzelTraining(2, "Sammy", "Huber", 50.0f));
+		trainings.add(new GruppenTraining(5, "Daisy", "Wagner", 75.0f));
+		trainings.add(new EinzelTraining(7, "Balu", "Steiner", 30.0f));
+		trainings.add(new GruppenTraining(8, "Nala", "Pichler", 110.0f));
+		trainings.add(new EinzelTraining(1, "Oskar", "Maier", 55.0f));
+		trainings.add(new GruppenTraining(10, "Emma", "Steiner", 140.0f));
+		trainings.add(new EinzelTraining(5, "Leo", "Gruber", 38.0f));
+		trainings.add(new GruppenTraining(4, "Mia", "Huber", 60.0f));
+		trainings.add(new EinzelTraining(3, "Bruno", "Wagner", 42.0f));
+		trainings.add(new GruppenTraining(6, "Kira", "Pichler", 95.0f));
+		trainings.add(new EinzelTraining(8, "Paul", "Steiner", 28.0f));
+		trainings.add(new GruppenTraining(9, "Lilly", "Maier", 130.0f));
+		return trainings.size() - vorher;
 	}
 	
 	public int anzahlPreisGesamt(float maxPreisGesamt) throws HundeTrainingException {
