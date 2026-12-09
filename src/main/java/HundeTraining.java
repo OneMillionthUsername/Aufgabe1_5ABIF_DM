@@ -8,9 +8,9 @@ public abstract class HundeTraining implements Comparable<HundeTraining>{
 	private String hund;
 	private String trainer;
 	private ArrayList<HundeTraining> trainings_al = new ArrayList<>();
-	private LinkedList<HundeTraining> trainings_ll = new LinkedList<>();
-	private HashSet<HundeTraining> trainings_hs = new HashSet<>();
-	private TreeMap<String, String> trainings_tm = new TreeMap<>();
+	//private LinkedList<HundeTraining> trainings_ll = new LinkedList<>();
+	//private HashSet<HundeTraining> trainings_hs = new HashSet<>();
+	//private TreeMap<String, String> trainings_tm = new TreeMap<>();
 	
 	
 	public HundeTraining(int einheiten, String hund, String trainer) throws HundeTrainingException {

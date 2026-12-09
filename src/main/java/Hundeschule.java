@@ -100,6 +100,7 @@ public class Hundeschule {
 	
 	public int testdaten() throws HundeTrainingException {
 		int vorher = trainings.size();
+		if (vorher < 1) return 0;
 		trainings.add(new EinzelTraining(5, "Bello", "Huber", 35.0f));
 		trainings.add(new GruppenTraining(8, "Rex", "Maier", 120.0f));
 		trainings.add(new EinzelTraining(3, "Luna", "Gruber", 40.0f));
