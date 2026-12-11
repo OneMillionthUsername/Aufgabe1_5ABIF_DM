@@ -77,7 +77,7 @@ public class Hundeschule {
 	
 	public int entfernen(String trainer) throws HundeTrainingException {
 		if(trainer == null || trainer.isBlank())
-			return -99;
+			throw new HundeTrainingException("Trainer darf nicht leer sein.");
 		
 		int vorher = trainings.size();
 		trainings.removeIf(t -> t.getTrainer().equals(trainer));
@@ -122,6 +122,14 @@ public class Hundeschule {
 		trainings.add(new EinzelTraining(8, "Paul", "Steiner", 28.0f));
 		trainings.add(new GruppenTraining(9, "Lilly", "Maier", 130.0f));
 		return trainings.size() - vorher;
+	}
+	
+	public int summeEinheiten() {
+		int einheiten = 0;
+		for (HundeTraining t : trainings) {
+			einheiten += t.getEinheiten();
+		}
+		return einheiten;
 	}
 	
 	public int anzahlPreisGesamt(float maxPreisGesamt) throws HundeTrainingException {

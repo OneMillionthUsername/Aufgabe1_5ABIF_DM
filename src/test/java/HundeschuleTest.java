@@ -113,8 +113,9 @@ class HundeschuleTest {
 	}
 	
 	@Test
-	void entfernen_null_returnsNegativeNumber() throws HundeTrainingException {
-		assertEquals(-99, wienerSchule.entfernen((String)null));
+	void entfernen_null_ThrowsException() {
+		var ex = assertThrows(HundeTrainingException.class, () -> wienerSchule.entfernen((String)null));
+		assertEquals("Trainer darf nicht leer sein.", ex.getMessage());
 	}
 	
 	@Test
@@ -139,4 +140,6 @@ class HundeschuleTest {
 			var ex = assertThrows(HundeTrainingException.class, () -> wienerSchule.anzahlPreisGesamt(-5));
 			assertEquals(ex.getMessage(), "Gesamtpreis darf nicht negativ sein.");
 	}
+	
+	// TODO: tests noch für summeEinheiten schreiben!
 }

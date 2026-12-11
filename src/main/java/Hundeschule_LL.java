@@ -54,7 +54,7 @@ public class Hundeschule_LL {
 		public boolean hinzufuegen(HundeTraining training) {
 			if(training == null)
 				return false;
-			if(trainings.size() >= 20)
+			if(trainings.size() >= 15)
 				return false;
 			if(trainings.contains(training))
 				return false;
@@ -76,7 +76,7 @@ public class Hundeschule_LL {
 		
 		public int entfernen(String trainer) throws HundeTrainingException {
 			if(trainer == null || trainer.isBlank())
-				return -99;
+				throw new HundeTrainingException("Trainer darf nicht leer sein.");
 			
 			int vorher = trainings.size();
 			trainings.removeIf(t -> t.getTrainer().equals(trainer));
@@ -134,6 +134,14 @@ public class Hundeschule_LL {
 			}
 			return gruppenTrainings;
 		}
+	
+	public int summeEinheiten() {
+		int einheiten = 0;
+		for (HundeTraining t : trainings) {
+			einheiten += t.getEinheiten();
+		}
+		return einheiten;
+	}
 		
 		@Override
 		public String toString() {

@@ -1,17 +1,10 @@
-import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.LinkedList;
-import java.util.TreeMap;
+import java.util.*;
 
 public abstract class HundeTraining implements Comparable<HundeTraining>{
 	private int einheiten;
 	private String hund;
 	private String trainer;
-	private ArrayList<HundeTraining> trainings_al = new ArrayList<>();
-	//private LinkedList<HundeTraining> trainings_ll = new LinkedList<>();
-	//private HashSet<HundeTraining> trainings_hs = new HashSet<>();
-	//private TreeMap<String, String> trainings_tm = new TreeMap<>();
-	
+	private HashSet<HundeTraining> trainings_hs = new HashSet<>();
 	
 	public HundeTraining(int einheiten, String hund, String trainer) throws HundeTrainingException {
 		setEinheiten(einheiten);
@@ -58,6 +51,19 @@ public abstract class HundeTraining implements Comparable<HundeTraining>{
 	}
 	
 	@Override
+	public boolean equals(Object o) {
+		if (o == this) return true;
+		if (o == null || getClass() != o.getClass()) return false;
+		HundeTraining t = (HundeTraining) o;
+		return einheiten == t.einheiten && Objects.equals(hund, t.hund) && Objects.equals(trainer, t.trainer);
+	}
+	
+	@Override
+	public int hashCode() {
+		return Objects.hash(einheiten, hund, trainer);
+	}
+	
+	@Override
 	public int compareTo(HundeTraining t) {
 		return hund.compareTo(t.getHund());
 	}
@@ -67,5 +73,13 @@ public abstract class HundeTraining implements Comparable<HundeTraining>{
 		return getEinheiten() + " Einheiten, Hund:" + getHund() +
 				"\nTrainer: " + getTrainer() +
 				"\nPreis: " + preisGesamt() + " EUR, Preis pro Einheit: " + preisProEinheit() + " EUR";
+	}
+	
+	public HashSet<HundeTraining> getTrainings_hs() {
+		return trainings_hs;
+	}
+	
+	public void setTrainings_hs(HashSet<HundeTraining> trainings_hs) {
+		this.trainings_hs = trainings_hs;
 	}
 }
