@@ -149,7 +149,7 @@ public class Hundeschule {
 	public String toString() {
 		return super.toString() + "Hundeschule{" +
 				       "name='" + name + '\'' +
-				       ", trainings=" + trainings + "beta" +
+				       ", trainings=" + trainings + "alpha" +
 				       '}';
 	}
 }
